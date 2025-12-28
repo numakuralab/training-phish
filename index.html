@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropbox にサインイン</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif; 
+            background: #f7f9fa; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+        }
+        .login-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 400px; 
+        }
+        .logo { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        .logo img { 
+            height: 24px; 
+        }
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+        label { 
+            display: block; 
+            font-size: 14px; 
+            color: #555; 
+            margin-bottom: 8px; 
+        }
+        input[type="email"] { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 16px; 
+        }
+        input[type="email"]:focus { 
+            outline: none; 
+            border-color: #0070e0; 
+        }
+        .continue-btn { 
+            width: 100%; 
+            padding: 12px; 
+            background: #0070e0; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            font-size: 16px; 
+            font-weight: 500; 
+            cursor: pointer; 
+        }
+        .continue-btn:hover { 
+            background: #0060d0; 
+        }
+        .footer { 
+            text-align: center; 
+            margin-top: 20px; 
+            font-size: 12px; 
+            color: #999; 
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <!-- Dropboxロゴの代用テキスト（実際は画像URL使用可） -->
+            <div style="font-size: 28px; font-weight: bold; color: #0070e0;">Dropbox</div>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">メールアドレスまたはユーザー名</label>
+                <input type="email" id="email" name="email" placeholder="example@company.com" required>
+            </div>
+            <button type="submit" class="continue-btn">続行</button>
+        </form>
+        <div class="footer">
+            <p>新しいアカウントをお持ちですか？ <a href="#" style="color: #0070e0;">サインアップ</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 訓練ポップアップを表示
+            alert(
+                '【これは標的型メール攻撃訓練です】\n\n' +
+                'このリンクは訓練用に作成されたDropboxの偽装ページでした。\n\n' +
+                '直ちに上司に報告し、今後の注意を徹底してください。\n\n' +
+                '訓練実施者: D&DEPARTMENT 情報セキュリティ担当\n' +
+                '日時: ' + new Date().toLocaleString('ja-JP')
+            );
+            
+            // フォームをリセット
+            document.getElementById('email').value = '';
+        });
+    </script>
+</body>
+</html>
